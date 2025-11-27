@@ -1,0 +1,20 @@
+<%- include('partials/header', {titulo: titulo}) %>
+
+<form action="/registro" method="POST" class="p-4 bg-dark text-white rounded">
+<input type="hidden" name="rol" value="<%= rol %>">
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control bg-dark text-white" name="nombre" placeholder="Nombre" required>
+    <label class="text-white">Nombre</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="email" class="form-control bg-dark text-white" name="email" placeholder="Email" required>
+    <label class="text-white">Email</label>
+  </div>
+  <div class="form-floating mb-3">
+    <input type="password" class="form-control bg-dark text-white" name="password" placeholder="Contraseña" required>
+    <label class="text-white">Contraseña</label>
+  </div>
+  <button class="btn btn-primary">Registrarse</button>
+</form>
+
+<%- include('partials/footer') %>

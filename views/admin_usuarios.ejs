@@ -1,0 +1,38 @@
+<%- include('partials/header', { titulo: titulo }) %>
+
+<div class="container mt-5">
+  <h2 class="text-black">Gestión de usuarios</h2>
+  <table class="table table-striped table-dark mt-3">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% usuarios.forEach(u => { %>
+        <tr>
+          <td><%= u.nombre %></td>
+          <td><%= u.email %></td>
+          <td><%= u.rol %></td>
+          <td>
+            <% if(u.rol === "pasajero"){ %>
+              <form method="POST" action="/admin/usuarios/<%= u._id %>/upgrade">
+                <button class="btn btn-sm btn-warning">Hacer admin</button>
+              </form>
+            <% } else { %>
+              <span class="badge bg-success">Administrador</span>
+              <form action="/admin/usuarios/<%= u._id %>/downgrade" method="POST" style="display:inline;">
+              <button class="btn btn-sm" style="background-color: orange; color: white;"> Quitar admin</button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>

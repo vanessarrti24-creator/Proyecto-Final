@@ -1,0 +1,36 @@
+<%- include('partials/header', { titulo: titulo }) %>
+
+<div class="container mt-5">
+  <h2 class="text-black">Todas las reservaciones</h2>
+  <table class="table table-striped table-dark mt-3">
+    <thead>
+      <tr>
+        <th>Pasajero</th>
+        <th>Email</th>
+        <th>Vuelo</th>
+        <th>Salida</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% reservations.forEach(r => { %>
+        <tr>
+          <td><%= r.passenger_name %></td>
+          <td><%= r.passenger_email %></td>
+          <td>
+            <%= r.flight_id ? r.flight_id.codigo + ' (' + r.flight_id.origen + ' → ' + r.flight_id.destino + ')' : 'N/A' %>
+          </td>
+          <td><%= r.flight_id ? r.flight_id.fecha_hora.toLocaleString() : '' %></td>
+          <td>Confirmada</td>
+          <td>
+            <a class="btn btn-sm btn-warning" href="/admin/reservaciones/editar/<%= r._id %>">Editar</a>
+            <a class="btn btn-sm btn-danger" href="/admin/reservaciones/cancelar/<%= r._id %>">Cancelar</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>

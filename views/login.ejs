@@ -1,0 +1,31 @@
+<%- include('partials/header', { titulo: "Login" }) %>
+
+  <div class="card" style="max-width: 600px; margin: 40px auto; padding: 15px; background-color: #ffffffdc;">
+    <h2>Login</h2>
+
+    <form method="post" action="/login">
+      <div class="form-floating mb-3">
+        <input type="email" class="form-control bg-dark text-white" id="floatingEmail" name="email" placeholder="Email"
+          required>
+        <label for="floatingEmail" class="text-white">Email</label>
+      </div>
+
+      <div class="form-floating mb-3">
+        <input type="password" class="form-control bg-dark text-white" id="floatingPassword" name="password"
+          placeholder="Password" required>
+        <label for="floatingPassword" class="text-white">Password</label>
+      </div>
+
+      <input type="hidden" name="rol" value="<%= rol %>">
+
+      <button type="submit" class="btn btn-success w-100">Entrar</button>
+    </form>
+  </div>
+
+  <% if (error) { %>
+    <p style="color:red;">
+      <%= error %>
+    </p>
+    <% } %>
+
+      <%- include('partials/footer') %>

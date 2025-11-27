@@ -1,0 +1,21 @@
+<%- include('partials/header', {titulo: titulo}) %>
+<form action="/reservaciones/nueva" method="POST">
+  <div class="mb-3">
+    
+    <select class="form-select bg-dark text-white" name="flight_id" required>
+  <option value="">-- Selecciona un vuelo --</option>
+  <% flights.forEach(function(f){ %>
+    <option value="<%= f._id %>">
+      <%= f.codigo %> - <%= f.origen %> → <%= f.destino %> 
+      (<%= f.asientost %> asientos)
+    </option>
+  <% }) %>
+</select>
+  </div>
+
+
+  <button class="btn btn-success">Reservar</button>
+</form>
+
+
+<%- include('partials/footer') %>

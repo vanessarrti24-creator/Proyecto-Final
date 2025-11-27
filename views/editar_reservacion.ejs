@@ -1,0 +1,31 @@
+<%- include('partials/header', {titulo: titulo}) %>
+
+<form action="/reservaciones/editar/<%= reservation._id %>" method="POST">
+  <div class="mb-3">
+    <select class="form-select bg-dark text-white" name="flight_id" required>
+      <option value="">-- Selecciona un vuelo --</option>
+      <% flights.forEach(function(f){ %>
+        <option value="<%= f._id %>" 
+          <%= reservation.flight_id && f._id.toString() === reservation.flight_id._id.toString() ? "selected" : "" %>>
+          <%= f.codigo %> - <%= f.origen %> → <%= f.destino %> (<%= f.asientost %> asientos)
+        </option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="form-floating mb-3">
+    <input type="text" class="form-control bg-dark text-white"
+           name="passenger_name" value="<%= reservation.passenger_name %>" required>
+    <label class="text-white">Nombre del pasajero</label>
+  </div>
+
+  <div class="form-floating mb-3">
+    <input type="email" class="form-control bg-dark text-white"
+           name="passenger_email" value="<%= reservation.passenger_email %>">
+    <label class="text-white">Email</label>
+  </div>
+
+  <button class="btn btn-warning">Actualizar</button>
+</form>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,13 @@
+<%- include('partials/header', { titulo: "Bienvenida" }) %>
+
+<div class="container text-center mt-5">
+  <h1>Bienvenido al sistema de vuelos</h1>
+  <p>¿Ya tienes una cuenta?</p>
+  
+  <div class="d-flex justify-content-center gap-3 mt-4">
+    <a href="/seleccion-rol?accion=login" class="btn btn-success">Sí, iniciar sesión</a>
+    <a href="/registro?rol=pasajero" class="btn btn-primary">No, registrarme</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

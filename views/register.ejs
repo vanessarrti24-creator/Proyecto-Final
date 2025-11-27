@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+
+<h2>Registro de Usuario</h2>
+
+<form action="/register" method="POST">
+  <label>Nombre:</label>
+  <input type="text" name="nombre" required />
+
+  <label>Email:</label>
+  <input type="email" name="email" required />
+
+  <label>Password:</label>
+  <input type="password" name="password" required />
+
+  <button type="submit">Crear Cuenta</button>
+</form>
+
+<% if (error) { %>
+  <div style="color:red"><%= error %></div>
+<% } %>
+
+<%- include('partials/footer') %>

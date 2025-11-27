@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white" href="">Aeronautica</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <% if (usuario) { %>
+          <% if (usuario.rol === "admin") { %>
+            <!-- Opciones solo para admin -->
+            <li class="nav-item"><a class="nav-link text-white" href="/vuelos">Vuelos</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/vuelos/nuevo">Agregar vuelo</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/admin/usuarios">Usuarios</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/admin/reservaciones">Todas las reservaciones</a></li>
+          <% } else { %>
+            <!-- Opciones solo para pasajero -->
+            <li class="nav-item"><a class="nav-link text-white" href="/reservaciones/nueva">Nueva reservación</a></li>
+            <li class="nav-item"><a class="nav-link text-white" href="/reservaciones/mis_reservaciones">Mis reservaciones</a></li>
+          <% } %>
+        <% } else { %>
+          <!-- Opciones para visitante -->
+          <li class="nav-item"><a class="nav-link text-white" href="/inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/login">Login</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="/registro?rol=pasajero">Registro</a></li>
+        <% } %>
+      </ul>
+
+      <ul class="navbar-nav">
+        <% if (usuario) { %>
+          <li class="nav-item">
+            <a class="nav-link text-white">Hola, <%= usuario.nombre %></a>
+          </li>
+          <li>
+            <a class="nav-link text-white" href="/MiPerfil"> Mi cuenta </a>
+          </li>
+          <li class="nav-item"><a class="nav-link text-white" href="/">Salir</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

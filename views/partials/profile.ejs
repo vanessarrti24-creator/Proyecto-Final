@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<h2>Mi Perfil</h2>
+
+<div>
+  <p><strong>Nombre:</strong> <%= user.nombre %></p>
+  <p><strong>Email:</strong> <%= user.email %></p>
+</div>
+
+<hr>
+
+<h3>Foto de Perfil</h3>
+
+<% if (user.foto) { %>
+  <img src="/uploads/<%= user.foto %>" alt="Foto de perfil" style="width:150px;height:150px;border-radius:10px;" />
+  <form action="/profile/delete-photo" method="POST" style="margin-top:10px">
+    <button type="submit">Borrar Foto</button>
+  </form>
+<% } else { %>
+  <p>No tienes foto subida.</p>
+<% } %>
+
+<h3>Subir/Actualizar Foto</h3>
+<form action="/profile/photo" method="POST" enctype="multipart/form-data">
+  <input type="file" name="foto" accept="image/*" required>
+  <button type="submit">Guardar Foto</button>
+</form>
+
+<hr>
+
+<h3>Actualizar Información</h3>
+<form action="/profile" method="POST">
+  <label>Nombre:</label>
+  <input type="text" name="nombre" value="<%= user.nombre %>" required>
+
+  <button type="submit">Guardar Cambios</button>
+</form>
+
+<%- include('partials/footer') %>

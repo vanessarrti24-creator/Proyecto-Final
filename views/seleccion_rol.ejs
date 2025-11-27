@@ -1,0 +1,15 @@
+<%- include('partials/header', { titulo: "Selecciona tu rol" }) %>
+
+<div class="container text-center mt-5">
+  <h2>¿Eres administrador o pasajero?</h2>
+  
+  <% if (accion === "login") { %>
+    <a href="/login?rol=admin" class="btn btn-danger m-2">Administrador</a>
+    <a href="/login?rol=pasajero" class="btn btn-success m-2">Pasajero</a>
+  <% } else { %>
+    <a href="/registro?rol=admin" class="btn btn-danger m-2">Administrador</a>
+    <a href="/registro?rol=pasajero" class="btn btn-success m-2">Pasajero</a>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>
